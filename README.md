@@ -7,9 +7,9 @@ Pemilik hewan memantau giliran lewat satu angka ("Urutan ke-3"), tanpa live maps
 
 | Anggota | NIM | Peran Scrum | Kartu |
 |---|---|---|---|
-| Zahra Ayu Adinda | 24.0504.0022 | Product Owner | (isi nanti) |
-| Dhika Wahyu Permadi | 24.0504.0013 | Scrum Master | (isi nanti) |
-| Raditya Eka Nugraha | 24.0504.0032 | Developers | Berhalangan (izin sakit) |
+| Zahra Ayu Adinda | 24.0504.0022 | Product Owner | (Form pesan layanan) |
+| Dhika Wahyu Permadi | 24.0504.0013 | Scrum Master | (Admin ACC dan urutkan rute) |
+| Raditya Eka Nugraha | 24.0504.0032 | Developers | Berhalangan (Petugas "Selesai Dilayani" + layar "Urutan ke-N") |
 
 ## Sprint Goal
 
