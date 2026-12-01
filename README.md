@@ -7,9 +7,9 @@ Pemilik hewan memantau giliran lewat satu angka ("Urutan ke-3"), tanpa live maps
 
 | Anggota | NIM | Peran Scrum | Kartu |
 |---|---|---|---|
-| Zahra Ayu Adinda | 24.0504.0022 | Product Owner | (Form pesan layanan) |
-| Dhika Wahyu Permadi | 24.0504.0013 | Scrum Master | (Admin ACC dan urutkan rute) |
-| Raditya Eka Nugraha | 24.0504.0032 | Developers | Berhalangan (Petugas "Selesai Dilayani" + layar "Urutan ke-N") |
+| Zahra Ayu Adinda | 24.0504.0022 | Product Owner | (Form pesan layanan dan Layar pemilik "Urutan ke-N" ) |
+| Dhika Wahyu Permadi | 24.0504.0013 | Scrum Master | (Admin ACC dan urutkan rute, Halaman) |
+| Raditya Eka Nugraha | 24.0504.0032 | Developers | Berhalangan (tidak masuk) |
 
 ## Sprint Goal
 
@@ -26,7 +26,7 @@ Pemilik hewan dapat memesan satu layanan dan melihat nomor urutannya turun otoma
 
 ## Papan Kerja
 
-Trello: (isi nanti)
+Trello: (https://trello.com/invite/b/6b0e7367191ca8a7f232c8e5/ATTIbbc00cb00d8247d59cf541d67759ee5a9A4E2171/pawqueue-sprint-1)
 
 ## Bentuk MVP
 
