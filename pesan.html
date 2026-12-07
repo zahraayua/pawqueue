@@ -4,9 +4,60 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PawQueue - Pesan Layanan</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0fbf8; margin: 0; padding: 16px; }
+    .kartu { max-width: 420px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 12px; }
+    h1 { color: #0b5047; font-size: 22px; }
+    label { display: block; margin-top: 12px; font-weight: bold; color: #0b5047; }
+    input, select { width: 100%; padding: 10px; margin-top: 4px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 8px; }
+    button { width: 100%; margin-top: 18px; padding: 12px; background: #b45309; color: #fff; border: 0; border-radius: 8px; font-size: 16px; cursor: pointer; }
+    button:disabled { background: #999; }
+    .error { color: #c00; margin-top: 12px; }
+    .sukses { color: #0b7a5f; margin-top: 12px; font-weight: bold; }
+  </style>
 </head>
 <body>
-  <h1>Pesan Layanan</h1>
+  <div class="kartu">
+    <h1>Pesan Layanan PawQueue</h1>
+
+    <label for="nama">Nama pemilik</label>
+    <input id="nama" type="text" placeholder="Contoh: Sarah" />
+
+    <label for="hewan">Hewan</label>
+    <select id="hewan">
+      <option value="">-- Pilih hewan --</option>
+      <option>Kucing</option>
+      <option>Anjing</option>
+      <option>Kelinci</option>
+    </select>
+
+    <label for="paket">Paket</label>
+    <select id="paket">
+      <option value="">-- Pilih paket --</option>
+      <option value="Basic">Basic - Rp95.000</option>
+      <option value="Medicated">Medicated - Rp140.000</option>
+      <option value="Full Spa">Full Spa - Rp185.000</option>
+    </select>
+
+    <label for="kelurahan">Kelurahan</label>
+    <select id="kelurahan">
+      <option value="">-- Pilih kelurahan --</option>
+      <option>Sarijadi</option>
+      <option>Gegerkalong</option>
+      <option>Sukajadi</option>
+    </select>
+
+    <label for="jendela">Jendela waktu</label>
+    <select id="jendela">
+      <option value="">-- Pilih jendela waktu --</option>
+      <option value="Pagi">Pagi (09:00-12:00)</option>
+      <option value="Siang/Sore">Siang/Sore (13:00-16:00)</option>
+      <option value="Petang">Petang (16:30-19:00)</option>
+    </select>
+
+    <button id="tombol">Ajukan</button>
+    <div id="pesan"></div>
+  </div>
   <script type="module" src="/src/pesan.js"></script>
 </body>
 </html>
