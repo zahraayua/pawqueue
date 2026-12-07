@@ -4,9 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PawQueue - Antrean Pemilik</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0fbf8; margin: 0; padding: 16px; }
+    .kartu { max-width: 420px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 12px; text-align: center; }
+    h1 { color: #0b5047; font-size: 22px; }
+    label { display: block; text-align: left; font-weight: bold; color: #0b5047; }
+    select { width: 100%; padding: 10px; margin-top: 4px; border: 1px solid #ccc; border-radius: 8px; }
+    .label-kecil { margin-top: 24px; color: #b45309; font-weight: bold; font-size: 12px; letter-spacing: 1px; }
+    .angka { font-size: 44px; font-weight: bold; color: #b45309; margin: 8px 0; }
+    .info { color: #555; }
+  </style>
 </head>
 <body>
-  <h1>Antrean Pemilik</h1>
+  <div class="kartu">
+    <h1>Antrean Layanan</h1>
+    <label for="pilih">Pilih pesananmu</label>
+    <select id="pilih"><option value="">-- Pilih pesanan --</option></select>
+
+    <div class="label-kecil">POSISI SAAT INI</div>
+    <div class="angka" id="angka">-</div>
+    <div class="info" id="info">Pilih pesanan untuk melihat urutan.</div>
+  </div>
   <script type="module" src="/src/antrean.js"></script>
 </body>
 </html>
