@@ -4,9 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PawQueue - Admin Layanan</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0fbf8; margin: 0; padding: 16px; }
+    .kartu { max-width: 480px; margin: 0 auto 16px; background: #fff; padding: 20px; border-radius: 12px; }
+    h1, h2 { color: #0b5047; }
+    .baris { padding: 8px 0; border-bottom: 1px solid #eee; }
+    button { margin-top: 12px; padding: 10px 14px; background: #b45309; color: #fff; border: 0; border-radius: 8px; cursor: pointer; }
+    button:disabled { background: #999; }
+    .kosong { color: #777; }
+  </style>
 </head>
 <body>
-  <h1>Admin Layanan</h1>
+  <div class="kartu">
+    <h1>Admin Layanan</h1>
+    <h2>Pesanan menunggu</h2>
+    <div id="menunggu"></div>
+    <button id="accSemua">ACC semua dan urutkan rute</button>
+  </div>
+  <div class="kartu">
+    <h2>Rute hari ini</h2>
+    <div id="rute"></div>
+  </div>
   <script type="module" src="/src/admin.js"></script>
 </body>
 </html>
