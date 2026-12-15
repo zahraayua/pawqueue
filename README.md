@@ -9,7 +9,7 @@ Pemilik hewan memantau giliran lewat satu angka ("Urutan ke-3"), tanpa live maps
 |---|---|---|---|
 | Zahra Ayu Adinda | 24.0504.0022 | Product Owner | (Form pesan layanan dan Layar pemilik "Urutan ke-N" ) |
 | Dhika Wahyu Permadi | 24.0504.0013 | Scrum Master | (Admin ACC dan urutkan rute, Halaman) |
-| Raditya Eka Nugraha | 24.0504.0032 | Developers | Berhalangan (tidak masuk) |
+| Raditya Eka Nugraha | 24.0504.0032 | Developers | (Mengerjakan perbaikan bagian Dhika) |
 
 ## Sprint Goal
 
