@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawQueue — Pet Sitting & Grooming Panggilan (Smart Slot Queue)</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <header id="app-topbar" class="topbar"></header>
+
+  <main class="page-shell stack-md">
+    <!-- Greeting & Location Header -->
+    <section class="flex-between flex-wrap">
+      <div>
+        <div class="flex-row flex-wrap" style="gap: 6px; margin-bottom: 6px;">
+          <span class="pill pill--teal">📍 Kota Bandung</span>
+          <span class="pill pill--slate">Sarijadi • Gegerkalong • Sukajadi</span>
+        </div>
+        <h1 class="page-title">Rawat Anabul di Rumah 🐾</h1>
+        <p class="page-subtitle">Grooming panggilan & pet sitting higienis dengan antrean pasti tanpa peta rumit.</p>
+      </div>
+    </section>
+
+    <!-- Toggle Slot Hari Ini vs Terjadwal (Revisi Figma #2) -->
+    <section class="seg-toggle" role="tablist" aria-label="Pilih mode jadwal">
+      <button type="button" class="seg-btn is-active" id="mode-hari-ini" data-mode="hari-ini">
+        <span>⚡ Slot Hari Ini</span>
+        <small>Instant Smart Slot Queue</small>
+      </button>
+      <button type="button" class="seg-btn" id="mode-terjadwal" data-mode="terjadwal">
+        <span>📅 Booking Terjadwal</span>
+        <small>Pilih besok atau hari lain</small>
+      </button>
+    </section>
+
+    <!-- Layanan Utama Ditaruh Paling Awal (Revisi Figma #3 + Fix I1 P3/P4) -->
+    <section>
+      <div class="section-head">
+        <h2 class="section-title">Pilih Layanan Utama</h2>
+        <span class="section-meta" id="mode-hint">Rute aktif hari ini</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Mobile Grooming -->
+        <article class="service-card service-card--orange">
+          <div class="stack-sm">
+            <div class="service-visual service-visual--orange">
+              <span class="pill pill--orange-solid">🚐 Van Grooming AC</span>
+              <span class="service-emoji" aria-hidden="true">🛁</span>
+            </div>
+            <div>
+              <h3 class="service-title">Mobile Grooming</h3>
+              <p class="service-sub text-orange">Salon mobil steril datang ke depan rumah</p>
+              <p class="service-desc">Mandi kutu & jamur, potong kuku, blow dry ozon higienis di dalam van ber-AC.</p>
+            </div>
+          </div>
+          <div class="stack-sm">
+            <div class="service-price-row">
+              <span class="text-xs text-muted">Mulai dari</span>
+              <strong class="price-nowrap text-orange" style="font-size: 16px;">Rp&nbsp;95.000</strong>
+            </div>
+            <a id="cta-grooming" href="/pesan.html?layanan=grooming" class="btn btn--orange btn--full">
+              Pesan Van Grooming →
+            </a>
+          </div>
+        </article>
+
+        <!-- Pet Sitting -->
+        <article class="service-card service-card--teal">
+          <div class="stack-sm">
+            <div class="service-visual service-visual--teal">
+              <span class="pill pill--teal-solid">🏠 Jaga di Rumah</span>
+              <span class="service-emoji" aria-hidden="true">🐾</span>
+            </div>
+            <div>
+              <h3 class="service-title">Pet Sitting</h3>
+              <p class="service-sub text-teal">Sitter rawat langsung di rumah Anda</p>
+              <p class="service-desc">Beri makan, bersihkan litter box/kandang, ajak main & kirim laporan foto tanpa hewan stres.</p>
+            </div>
+          </div>
+          <div class="stack-sm">
+            <div class="service-price-row">
+              <span class="text-xs text-muted">Mulai dari</span>
+              <strong class="price-nowrap text-teal" style="font-size: 16px;">Rp&nbsp;65.000 <small class="text-muted" style="font-weight: 500;">/sesi</small></strong>
+            </div>
+            <a id="cta-sitting" href="/pesan.html?layanan=sitting" class="btn btn--teal btn--full">
+              Pilih Slot Sitting →
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Status Antrean Live / Empty State Polos (Revisi Figma #1 + Slide 7) -->
+    <section id="status-antrean-section" class="stack-sm">
+      <div class="section-head">
+        <h2 class="section-title">Status Antrean Anda</h2>
+        <a href="/antrean.html" class="section-meta">Lihat Semua Antrean →</a>
+      </div>
+      <div id="active-order-slot" class="card">
+        <div class="empty-box">
+          <div class="empty-icon">🚐</div>
+          <span class="pill pill--slate" style="margin-bottom: 8px;">MEMUAT STATUS...</span>
+          <p class="text-sm text-muted" style="margin: 0;">Menghubungkan ke Smart Slot Queue...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Voucher Pengguna Baru (Fix P1) -->
+    <section class="card card--orange">
+      <div class="flex-between flex-wrap">
+        <div class="flex-row">
+          <div class="thumb-square" aria-hidden="true">🎁</div>
+          <div>
+            <span class="pill pill--orange-solid" style="margin-bottom: 4px;">VOUCHER PENGGUNA BARU</span>
+            <div class="fw-extra" style="font-size: 15px;">Diskon <span class="price-nowrap text-orange">Rp&nbsp;25.000</span></div>
+            <div class="text-xs text-muted">Kode <strong class="text-orange">PAWBARU</strong> otomatis dipasang saat Anda klik Klaim</div>
+          </div>
+        </div>
+        <a id="cta-voucher" href="/pesan.html?layanan=grooming&voucher=PAWBARU" class="btn btn--outline btn--sm">
+          Klaim & Pesan →
+        </a>
+      </div>
+    </section>
+
+    <!-- Bagaimana PawQueue Bekerja (Slide 3, 6, 7) -->
+    <section class="card stack-sm">
+      <div class="flex-between flex-wrap">
+        <div>
+          <h2 class="section-title">Bagaimana Smart Slot Queue Bekerja?</h2>
+          <p class="text-xs text-teal fw-bold" style="margin: 2px 0 0;">Tanpa live maps. Rute searah. Giliran pasti.</p>
+        </div>
+        <span class="pill pill--teal">Klaster ~2 km</span>
+      </div>
+
+      <p class="text-sm text-muted" style="margin: 0;">
+        Admin mengelompokkan pesanan berdasarkan jarak kelurahan dari <strong>terjauh ke terdekat kantor</strong>, sehingga petugas tidak bolak-balik dan Anda cukup memantau satu angka: <strong>Urutan ke-3 → ke-2 → ke-1 → Tiba</strong>.
+      </p>
+
+      <div class="route-flow" aria-label="Contoh urutan rute searah Bandung">
+        <span class="route-node">1. Sarijadi <small class="text-orange">(Jauh)</small></span>
+        <span class="route-arrow">→</span>
+        <span class="route-node">2. Gegerkalong <small class="text-teal">(Sedang)</small></span>
+        <span class="route-arrow">→</span>
+        <span class="route-node">3. Sukajadi <small class="text-muted">(Dekat)</small></span>
+        <span class="route-arrow">→</span>
+        <span class="route-node">🏢 Kantor</span>
+      </div>
+
+      <div class="grid-3" style="margin-top: 4px;">
+        <div class="card" style="padding: 12px; background: var(--surface-soft);">
+          <div style="font-size: 18px;">📍</div>
+          <div class="fw-extra text-xs" style="margin-top: 4px;">1. Pilih Kelurahan</div>
+          <div class="text-xs text-muted">Klaster rute searah</div>
+        </div>
+        <div class="card" style="padding: 12px; background: var(--surface-soft);">
+          <div style="font-size: 18px;">🎟️</div>
+          <div class="fw-extra text-xs" style="margin-top: 4px;">2. Nomor Slot</div>
+          <div class="text-xs text-muted">Turun tiap selesai</div>
+        </div>
+        <div class="card" style="padding: 12px; background: var(--surface-soft);">
+          <div style="font-size: 18px;">🛡️</div>
+          <div class="fw-extra text-xs" style="margin-top: 4px;">3. Escrow Aman</div>
+          <div class="text-xs text-muted">Cair usai laporan</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Jaminan Keamanan Pelanggan Baru (Trust Signals) -->
+    <section class="card card--teal stack-sm">
+      <div class="section-title text-teal">🛡️ Jaminan Nyaman PawQueue</div>
+      <div class="stack-sm text-sm" style="color: var(--text-2);">
+        <div><strong>• 100% Proteksi Escrow (Rekening Bersama):</strong> Dana pembayaran ditahan aman di PawQueue dan baru diteruskan ke petugas setelah layanan selesai & laporan foto terkirim.</div>
+        <div><strong>• Petugas Tersertifikasi:</strong> Ditangani groomer & sitter terverifikasi (<strong>Budi Pratama</strong> ★ 4.9 • Van Steril #02).</div>
+        <div><strong>• Antrean Pasti Tanpa Cemas:</strong> Pantau urutan kunjungan dan estimasi jam tiba tanpa repot menebak peta.</div>
+      </div>
+    </section>
+  </main>
+
+  <nav id="app-bottom-nav" class="bottom-nav" aria-label="Navigasi bawah"></nav>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

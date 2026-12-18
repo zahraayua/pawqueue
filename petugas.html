@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawQueue — Aplikasi Petugas Lapangan</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <header id="app-topbar" class="topbar"></header>
+
+  <main class="page-shell stack-md">
+    <!-- Petugas Profile Banner -->
+    <section class="card card--teal">
+      <div class="flex-between flex-wrap">
+        <div class="flex-row">
+          <div class="avatar-circle">BP</div>
+          <div>
+            <div class="flex-row flex-wrap" style="gap: 6px;">
+              <strong style="font-size: 16px;">Budi Pratama</strong>
+              <span class="pill pill--orange-solid">★ 4.9</span>
+            </div>
+            <div class="text-xs text-muted">Certified Master Groomer & Sitter • Van Steril #02 • Kota Bandung</div>
+          </div>
+        </div>
+        <a href="/antrean.html" class="btn btn--outline btn--sm">Lihat Layar Pemilik →</a>
+      </div>
+    </section>
+
+    <!-- Petugas KPI -->
+    <section class="grid-3" id="petugas-kpi"></section>
+
+    <!-- Tugas Aktif Saat Ini (Stop #1) -->
+    <section id="tugas-aktif-slot" class="stack-sm"></section>
+
+    <!-- Antrean Rute Berikutnya -->
+    <section class="card stack-sm">
+      <div class="flex-between flex-wrap">
+        <h2 class="section-title">🗺️ Daftar Rute Kunjungan Berikutnya</h2>
+        <span class="pill pill--teal">Searah ke Kantor</span>
+      </div>
+      <div id="rute-berikutnya" class="stack-sm"></div>
+    </section>
+
+    <!-- Riwayat Selesai Hari Ini -->
+    <section class="card stack-sm">
+      <div class="flex-between flex-wrap">
+        <h2 class="section-title">✅ Selesai Dilayani Hari Ini</h2>
+        <span class="text-xs text-teal fw-bold">Saldo Upah 80% Cair Otomatis</span>
+      </div>
+      <div id="riwayat-selesai" class="stack-sm"></div>
+    </section>
+  </main>
+
+  <nav id="app-bottom-nav" class="bottom-nav" aria-label="Navigasi bawah"></nav>
+
+  <script type="module" src="/src/petugas.js"></script>
+</body>
+</html>

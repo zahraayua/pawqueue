@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawQueue — Pesan Layanan & Pembayaran Escrow</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <header id="app-topbar" class="topbar"></header>
+
+  <main class="page-shell stack-md">
+    <!-- Header & Consistent 3-Step Indicator (Fix A3) -->
+    <section class="stack-sm">
+      <div class="flex-between flex-wrap">
+        <div>
+          <span class="pill pill--teal" id="step-badge">LANGKAH 1 DARI 3</span>
+          <h1 class="page-title" id="step-heading" style="margin-top: 6px;">Pilih Layanan & Paket</h1>
+        </div>
+        <span class="pill pill--slate">🛡️ Van Steril PawQueue</span>
+      </div>
+
+      <div class="stepper" role="tablist" aria-label="Tahapan pemesanan">
+        <button type="button" class="step-chip is-active" data-step-nav="1">
+          <span class="step-num">1</span>
+          <span>Layanan</span>
+        </button>
+        <button type="button" class="step-chip" data-step-nav="2">
+          <span class="step-num">2</span>
+          <span>Data & Jadwal</span>
+        </button>
+        <button type="button" class="step-chip" data-step-nav="3">
+          <span class="step-num">3</span>
+          <span>Bayar Aman</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== LANGKAH 1: LAYANAN & PAKET (Fix I1, A2, P1, P3, P4) ==================== -->
+    <section id="panel-step-1" class="stack-md">
+      <!-- Switcher Kategori Layanan dengan Pembeda Jelas (Fix I1) -->
+      <div class="card stack-sm">
+        <div class="section-head" style="margin-bottom: 0;">
+          <h2 class="section-title">1. Pilih Jenis Layanan</h2>
+          <span class="section-meta">Beda cakupan jelas</span>
+        </div>
+
+        <div class="seg-toggle">
+          <button type="button" class="seg-btn is-active-orange" id="tab-grooming" data-layanan="grooming">
+            <span>🚐 Mobile Grooming</span>
+            <small>Van Grooming AC ke rumah</small>
+          </button>
+          <button type="button" class="seg-btn" id="tab-sitting" data-layanan="sitting">
+            <span>🏠 Pet Sitting</span>
+            <small>Jaga & rawat di rumah</small>
+          </button>
+        </div>
+
+        <div id="layanan-diff-banner" class="card card--orange" style="padding: 12px; font-size: 12.5px;">
+          <!-- Diisi dinamis oleh pesan.js -->
+        </div>
+      </div>
+
+      <!-- Pilih Jenis Hewan (Fix A2 & P4) -->
+      <div class="card stack-sm">
+        <div class="section-head" style="margin-bottom: 0;">
+          <h2 class="section-title">2. Pilih Jenis Anabul</h2>
+          <span class="text-xs text-muted">Ketuk untuk ganti kapan saja</span>
+        </div>
+        <div class="grid-3" id="hewan-grid"></div>
+      </div>
+
+      <!-- Daftar Paket Lengkap dengan Harga Nowrap, Durasi & Manfaat (Fix I1, A2, A5, P1) -->
+      <div class="stack-sm">
+        <div class="section-head" style="margin-bottom: 0;">
+          <h2 class="section-title" id="paket-list-title">3. Pilih Paket Mobile Grooming</h2>
+          <span class="text-xs text-muted">Termasuk durasi & manfaat</span>
+        </div>
+        <div id="paket-list" class="stack-sm"></div>
+      </div>
+
+      <!-- Sticky CTA Step 1 -->
+      <div class="sticky-cta">
+        <div>
+          <div class="text-xs text-muted">Estimasi Paket</div>
+          <div class="fw-extra text-orange price-nowrap" id="step1-price" style="font-size: 17px;">Rp&nbsp;140.000</div>
+          <div class="text-xs text-muted" id="step1-summary">Medicated Treatment • Kucing</div>
+        </div>
+        <button type="button" id="btn-to-step-2" class="btn btn--teal">
+          Lanjut: Data & Jadwal →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== LANGKAH 2: DATA ANABUL & JADWAL (Fix I2, A1, P2, P5) ==================== -->
+    <section id="panel-step-2" class="stack-md hidden">
+      <!-- Data Pemilik & Anabul -->
+      <div class="card stack-sm">
+        <h2 class="section-title">👤 Data Pemilik & Anabul</h2>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="input-nama">Nama Pemilik <span class="req">*</span></label>
+            <input id="input-nama" class="input" type="text" placeholder="Contoh: Kak Sarah" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="input-nama-hewan">Nama Anabul <span class="req">*</span></label>
+            <input id="input-nama-hewan" class="input" type="text" placeholder="Contoh: Mochi" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="input-ras">Ras & Berat (Opsional)</label>
+            <input id="input-ras" class="input" type="text" placeholder="Contoh: Persia • 2 thn • 4.2 kg" />
+          </div>
+          <div class="field">
+            <label for="input-foto">Foto Anabul (Opsional — Slide 4)</label>
+            <input id="input-foto" class="input" type="file" accept="image/*" style="padding: 8px 10px;" />
+          </div>
+        </div>
+
+        <div id="foto-preview-wrap" class="hidden">
+          <img id="foto-preview-img" class="photo-preview" alt="Pratinjau foto anabul" />
+        </div>
+
+        <div class="field">
+          <label for="input-alamat">Alamat Lengkap di Kota Bandung <span class="req">*</span></label>
+          <input id="input-alamat" class="input" type="text" placeholder="Contoh: Jl. Surya Sumantri No. 42 (Pagar cokelat)" />
+        </div>
+
+        <div class="field">
+          <label for="input-catatan">Catatan Kondisi Hewan (Opsional)</label>
+          <textarea id="input-catatan" class="textarea" placeholder="Contoh: Agak sensitif di bagian telinga, butuh penanganan lembut."></textarea>
+        </div>
+      </div>
+
+      <!-- Zona Kelurahan (Konsisten Bandung: Sarijadi, Gegerkalong, Sukajadi) -->
+      <div class="card stack-sm">
+        <div class="section-head" style="margin-bottom: 0;">
+          <h2 class="section-title">📍 Pilih Kelurahan (Zona Rute Searah)</h2>
+          <span class="pill pill--teal">Kota Bandung</span>
+        </div>
+        <p class="text-xs text-muted" style="margin: 0;">
+          Smart Slot Queue mengurutkan kunjungan dari kelurahan <strong>terjauh (Sarijadi)</strong> menuju <strong>terdekat kantor (Sukajadi)</strong>.
+        </p>
+        <div id="kelurahan-list" class="stack-sm"></div>
+      </div>
+
+      <!-- Tanggal & Jendela Waktu (Fix I2: Sisa Slot Live + Label Rekomendasi Jelas) -->
+      <div class="card stack-sm">
+        <div class="section-head" style="margin-bottom: 0;">
+          <h2 class="section-title">📅 Tanggal Kunjungan</h2>
+          <span class="text-xs text-teal fw-bold" id="tanggal-selected-label">Hari Ini</span>
+        </div>
+        <div id="date-strip" class="date-strip"></div>
+
+        <div class="section-head" style="margin: 10px 0 0;">
+          <h2 class="section-title">⏰ Jendela Waktu Kedatangan</h2>
+          <span class="text-xs text-teal fw-bold">Ketersediaan Slot Live</span>
+        </div>
+        <div id="slot-list" class="stack-sm"></div>
+
+        <div class="card card--teal" style="padding: 12px; font-size: 12px;">
+          <strong>🧭 Smart Queue Dispatch:</strong> Rentang jam kedatangan pasti disusun otomatis oleh Admin sesuai urutan kelurahan terjauh ke terdekat untuk meminimalkan waktu tunggu anabul Anda.
+        </div>
+      </div>
+
+      <div id="step2-error" class="pill pill--danger hidden" style="padding: 10px 14px; border-radius: 12px; white-space: normal;"></div>
+
+      <div class="sticky-cta">
+        <button type="button" id="btn-back-step-1" class="btn btn--outline">← Kembali</button>
+        <button type="button" id="btn-to-step-3" class="btn btn--teal">
+          Lanjut: Ringkasan & Bayar →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== LANGKAH 3: RINGKASAN & PEMBAYARAN ESCROW (Fix I3, A3, A5, A6, P1-P5) ==================== -->
+    <section id="panel-step-3" class="stack-md hidden">
+      <!-- Banner Proteksi Escrow Bahasa Sehari-hari (Fix I3 from P2 & P5!) -->
+      <div class="card card--teal stack-sm">
+        <div class="flex-between flex-wrap">
+          <div class="section-title text-teal">🛡️ Proteksi Escrow (Rekening Bersama Aman)</div>
+          <span class="pill pill--teal-solid">100% AMAN</span>
+        </div>
+        <p class="text-sm" style="margin: 0; color: var(--text-2);">
+          <strong>Bagaimana cara kerjanya?</strong> Uang Anda <strong>ditahan sementara di rekening bersama PawQueue</strong>, bukan langsung dikirim ke petugas. Dana baru dicairkan ke petugas setelah layanan selesai dan foto laporan kondisi anabul terkirim kepada Anda.
+        </p>
+      </div>
+
+      <!-- Rangkuman Pesanan -->
+      <div class="card stack-sm" id="order-summary-card"></div>
+
+      <!-- Voucher Pengguna Baru Interaktif (Fix P1!) -->
+      <div class="card card--orange">
+        <div class="flex-between flex-wrap">
+          <div>
+            <div class="fw-extra text-sm">🎟️ Voucher Diskon Pengguna Baru (<code>PAWBARU</code>)</div>
+            <div class="text-xs text-muted" id="voucher-status-text">Potongan Rp&nbsp;25.000 otomatis mengurangi total tagihan di bawah.</div>
+          </div>
+          <button type="button" id="btn-toggle-voucher" class="btn btn--sm btn--teal">✓ Terpasang (-Rp&nbsp;25.000)</button>
+        </div>
+      </div>
+
+      <!-- Rincian Biaya Transparan (Fix P3 & A5 nowrap!) -->
+      <div class="card stack-sm">
+        <div class="flex-between flex-wrap">
+          <h2 class="section-title">🧾 Rincian Biaya Transparan</h2>
+          <span class="pill pill--emerald">Tanpa Biaya Tersembunyi</span>
+        </div>
+        <div id="price-breakdown"></div>
+      </div>
+
+      <!-- Metode Pembayaran (Fix P4) -->
+      <div class="card stack-sm">
+        <div class="section-head" style="margin-bottom: 0;">
+          <h2 class="section-title">💳 Pilih Metode Pembayaran</h2>
+          <span class="text-xs text-muted">Verifikasi otomatis</span>
+        </div>
+        <div id="payment-list" class="stack-sm"></div>
+      </div>
+
+      <div id="step3-error" class="pill pill--danger hidden" style="padding: 10px 14px; border-radius: 12px; white-space: normal;"></div>
+
+      <div class="sticky-cta">
+        <div>
+          <div class="text-xs text-muted">Total Tagihan</div>
+          <div class="fw-extra text-orange price-nowrap" id="step3-total" style="font-size: 18px;">Rp&nbsp;135.000</div>
+          <div class="text-xs text-teal fw-bold">🔒 Rekening Bersama (Escrow)</div>
+        </div>
+        <div class="flex-row">
+          <button type="button" id="btn-back-step-2" class="btn btn--outline btn--sm">← Ubah</button>
+          <button type="button" id="btn-submit-order" class="btn btn--orange">
+            Ajukan & Bayar →
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Transisi Menunggu Konfirmasi Admin (Fix A6!) -->
+  <div id="confirm-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card stack-md">
+      <div style="text-align: center;">
+        <div class="empty-icon" style="background: var(--emerald-light); border-color: var(--teal-border);">✅</div>
+        <span class="pill pill--orange" style="margin-bottom: 8px;">⏳ MENUNGGU KONFIRMASI ADMIN</span>
+        <h2 id="modal-title" style="margin: 4px 0 6px; font-size: 19px; font-weight: 800;">Pesanan & Escrow Berhasil Diajukan!</h2>
+        <p class="text-sm text-muted" style="margin: 0;">
+          Dana Anda sudah diamankan di <strong>Rekening Bersama (Escrow)</strong>. Admin PawQueue akan segera memvalidasi & mengurutkan rute searah untuk giliran Anda.
+        </p>
+      </div>
+
+      <div class="card card--teal" style="padding: 12px;" id="modal-order-meta"></div>
+
+      <div class="stack-sm">
+        <a id="modal-go-antrean" href="/antrean.html" class="btn btn--orange btn--full">
+          Pantau Status Antrean Sekarang →
+        </a>
+        <div class="grid-2">
+          <a href="/admin.html" class="btn btn--soft-teal btn--sm">Buka Admin (Demo ACC)</a>
+          <button type="button" id="modal-new-order" class="btn btn--outline btn--sm">Pesan Lagi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav id="app-bottom-nav" class="bottom-nav" aria-label="Navigasi bawah"></nav>
+
+  <script type="module" src="/src/pesan.js"></script>
+</body>
+</html>
