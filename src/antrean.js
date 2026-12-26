@@ -13,8 +13,10 @@ import {
   ZONA_KELURAHAN,
   KOMISI_RATE,
 } from "./data.js";
+import { requireRole } from "./auth.js";
 
 renderAppChrome("antrean");
+requireRole("user");
 
 const pilih = document.getElementById("pilih-pesanan");
 const container = document.getElementById("queue-content");
@@ -49,7 +51,6 @@ function renderEmptyNoOrder() {
       </p>
       <div class="flex-row" style="justify-content: center; flex-wrap: wrap;">
         <a href="/pesan.html" class="btn btn--orange">Pesan Layanan Sekarang →</a>
-        <a href="/admin.html" class="btn btn--soft-teal">Buka Admin (Isi Demo)</a>
       </div>
     </section>
   `;
@@ -203,7 +204,6 @@ function render() {
           Dana sebesar <strong class="price-nowrap">${formatRupiah(saya.totalBayar)}</strong> sudah aman di <strong>Rekening Bersama (Escrow)</strong>. Begitu Admin ACC & mengurutkan rute searah, angka <strong>Urutan ke-N</strong> akan langsung muncul otomatis di sini.
         </p>
         <div class="flex-row" style="justify-content: center; margin-top: 6px;">
-          <a href="/admin.html" class="btn btn--soft-teal btn--sm">Buka Halaman Admin untuk ACC (Demo) →</a>
         </div>
       </section>
       ${renderPetugasCard(saya, stopAktif)}

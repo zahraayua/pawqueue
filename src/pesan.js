@@ -20,9 +20,10 @@ import {
   saveLastOrderId,
   getModeJadwal,
 } from "./data.js";
+import { requireRole } from "./auth.js";
 
 renderAppChrome("pesan");
-
+requireRole("user");
 const params = new URLSearchParams(window.location.search);
 const days = getNext5Days();
 const initialMode = params.get("mode") || getModeJadwal();

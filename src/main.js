@@ -11,8 +11,10 @@ import {
   setModeJadwal,
   PETUGAS_UTAMA,
 } from "./data.js";
+import { requireRole } from "./auth.js";
 
 renderAppChrome("beranda");
+requireRole("user");
 
 const btnHariIni = document.getElementById("mode-hari-ini");
 const btnTerjadwal = document.getElementById("mode-terjadwal");
