@@ -10,8 +10,10 @@ import {
   ZONA_KELURAHAN,
   KOMISI_RATE,
 } from "./data.js";
+import { requireRole } from "./auth.js";
 
 renderAppChrome("petugas");
+requireRole("petugas");
 
 const elKpi = document.getElementById("petugas-kpi");
 const elAktif = document.getElementById("tugas-aktif-slot");
@@ -62,7 +64,6 @@ function render(semua) {
         <p class="text-sm text-muted" style="margin: 0 auto 14px; max-width: 380px;">
           Semua rumah pada rute hari ini sudah selesai dilayani, atau belum ada pesanan yang di-ACC oleh Admin.
         </p>
-        <a href="/admin.html" class="btn btn--soft-teal btn--sm">Buka Halaman Admin →</a>
       </div>
     `;
   } else {
