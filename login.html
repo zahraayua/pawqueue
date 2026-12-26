@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawQueue — Login</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <main class="page-shell stack-md" style="max-width: 420px; padding-top: 40px;">
+    <section class="card stack-md">
+      <div>
+        <span class="pill pill--teal">🐾 PawQueue</span>
+        <h1 class="page-title" id="judul" style="margin-top: 8px;">Login</h1>
+      </div>
+
+      <form id="form-login" class="stack-sm">
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" class="input" required />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" class="input" minlength="6" required />
+        </div>
+        <p id="pesan-error" class="text-sm text-orange" role="alert" style="margin: 0;"></p>
+        <button type="submit" class="btn btn--teal btn--full">Masuk</button>
+        <button type="button" id="btn-daftar" class="btn btn--outline btn--full" hidden>Daftar Akun Baru</button>
+      </form>
+
+      <div class="text-xs text-muted">
+        Masuk sebagai:
+        <a href="/login.html?role=user">User</a> •
+        <a href="/login.html?role=admin">Admin</a> •
+        <a href="/login.html?role=petugas">Petugas</a>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/login.js"></script>
+</body>
+</html>
