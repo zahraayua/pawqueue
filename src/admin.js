@@ -11,8 +11,9 @@ import {
   KOMISI_RATE,
   BIAYA_PLATFORM,
 } from "./data.js";
-
+import { requireRole } from "./auth.js";
 renderAppChrome("admin");
+requireRole("admin");
 
 const elKpi = document.getElementById("admin-kpi");
 const elMenunggu = document.getElementById("list-menunggu");
