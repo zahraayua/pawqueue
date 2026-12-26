@@ -16,7 +16,7 @@
 
 ---
 
-## Bentuk MVP & Fitur Utama (5 Halaman Lengkap)
+## Bentuk MVP & Fitur Utama (6 Halaman)
 
 1. **Beranda Pemilik (`index.html`)**
    - Toggle **Slot Hari Ini** vs **Booking Terjadwal**.
