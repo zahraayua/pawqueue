@@ -20,7 +20,7 @@ import {
   saveLastOrderId,
   getModeJadwal,
 } from "./data.js";
-import { requireRole } from "./auth.js";
+import { requireRole, auth } from "./auth.js";
 
 renderAppChrome("pesan");
 requireRole("user");
@@ -511,6 +511,7 @@ btnSubmitOrder.addEventListener("click", async () => {
   try {
     const docRef = await addDoc(collection(db, "orders"), {
       // Compatible with original PawQueue schema
+      ownerId: auth.currentUser.uid,
       namaPemilik: state.namaPemilik,
       hewan: state.hewan,
       paket: paket.id,
