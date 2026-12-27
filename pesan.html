@@ -242,7 +242,9 @@
 
   <!-- Modal Transisi Menunggu Konfirmasi Admin (Fix A6!) -->
   <div id="confirm-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-card stack-md">
+        <div class="modal-card stack-md" style="position: relative;">
+      <a href="/index.html" aria-label="Tutup" title="Tutup"
+         style="position: absolute; top: 12px; right: 16px; font-size: 28px; line-height: 1; color: #64748b; text-decoration: none;">&times;</a>
       <div style="text-align: center;">
         <div class="empty-icon" style="background: var(--emerald-light); border-color: var(--teal-border);">✅</div>
         <span class="pill pill--orange" style="margin-bottom: 8px;">⏳ MENUNGGU KONFIRMASI ADMIN</span>
