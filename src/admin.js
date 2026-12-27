@@ -1,5 +1,5 @@
 import { db } from "./firebase.js";
-import { collection, onSnapshot, doc, updateDoc, deleteDoc, addDoc } from "firebase/firestore";
+import { collection, onSnapshot, doc, updateDoc, deleteDoc} from "firebase/firestore";
 import {
   renderAppChrome,
   normalizeOrder,
@@ -9,7 +9,6 @@ import {
   ZONA_KELURAHAN,
   PETUGAS_UTAMA,
   KOMISI_RATE,
-  BIAYA_PLATFORM,
 } from "./data.js";
 import { requireRole } from "./auth.js";
 renderAppChrome("admin");
@@ -23,7 +22,6 @@ const badgeMenunggu = document.getElementById("badge-menunggu");
 const badgeRute = document.getElementById("badge-rute");
 const badgeSelesai = document.getElementById("badge-selesai");
 const btnAccSemua = document.getElementById("btn-acc-semua");
-const btnSeedDemo = document.getElementById("btn-seed-demo");
 
 let semua = [];
 
@@ -238,114 +236,6 @@ btnAccSemua.addEventListener("click", async () => {
     btnAccSemua.textContent = "⚡ ACC Semua & Urutkan Rute Searah";
   }
 });
-
-// 1-Click Demo Seed matching Slide 6 & Slide 10 (Sarijadi, Gegerkalong, Sukajadi)
-btnSeedDemo.addEventListener("click", async () => {
-  btnSeedDemo.disabled = true;
-  btnSeedDemo.textContent = "Membuat 3 Pesanan Demo...";
-  const now = Date.now();
-  const demoOrders = [
-    {
-      kodePesanan: "#PQ-8819",
-      namaPemilik: "Kak Rina",
-      namaHewan: "Milo",
-      hewan: "Kucing",
-      rasBerat: "Domestik • 3.8 kg",
-      layananId: "grooming",
-      layananNama: "Mobile Grooming",
-      paket: "Basic",
-      paketNama: "Basic Grooming",
-      paketDurasi: "~45 menit",
-      kelurahan: "Sarijadi",
-      alamat: "Jl. Sarimanah Blok 12 No. 8",
-      jendela: "Siang/Sore",
-      tanggalLabel: "Hari Ini",
-      rankJarak: 1,
-      status: "menunggu",
-      urutan: null,
-      hargaPaket: 95000,
-      biayaTransport: 20000,
-      biayaPlatform: BIAYA_PLATFORM,
-      diskonVoucher: 0,
-      totalBayar: 120000,
-      metodeBayar: "QRIS Instant",
-      escrowStatus: "ditahan",
-      petugasNama: PETUGAS_UTAMA.nama,
-      createdAt: now,
-    },
-    {
-      kodePesanan: "#PQ-8820",
-      namaPemilik: "Kak Dimas",
-      namaHewan: "Choco",
-      hewan: "Anjing",
-      rasBerat: "Poodle • 5.4 kg",
-      layananId: "grooming",
-      layananNama: "Mobile Grooming",
-      paket: "Full Spa",
-      paketNama: "Full Spa & De-shedding",
-      paketDurasi: "~80 menit",
-      kelurahan: "Gegerkalong",
-      alamat: "Jl. Gegerkalong Hilir No. 19",
-      jendela: "Siang/Sore",
-      tanggalLabel: "Hari Ini",
-      rankJarak: 2,
-      status: "menunggu",
-      urutan: null,
-      hargaPaket: 185000,
-      biayaTransport: 15000,
-      biayaPlatform: BIAYA_PLATFORM,
-      diskonVoucher: 0,
-      totalBayar: 205000,
-      metodeBayar: "Virtual Account",
-      escrowStatus: "ditahan",
-      petugasNama: PETUGAS_UTAMA.nama,
-      createdAt: now + 1,
-    },
-    {
-      kodePesanan: "#PQ-8821",
-      namaPemilik: "Kak Sarah",
-      namaHewan: "Mochi",
-      hewan: "Kucing",
-      rasBerat: "Persia • 2 thn • 4.2 kg",
-      layananId: "grooming",
-      layananNama: "Mobile Grooming",
-      paket: "Medicated",
-      paketNama: "Medicated Treatment",
-      paketDurasi: "~60 menit",
-      kelurahan: "Sukajadi",
-      alamat: "Jl. Surya Sumantri No. 42",
-      jendela: "Siang/Sore",
-      tanggalLabel: "Hari Ini",
-      rankJarak: 3,
-      status: "menunggu",
-      urutan: null,
-      hargaPaket: 140000,
-      biayaTransport: 15000,
-      biayaPlatform: BIAYA_PLATFORM,
-      diskonVoucher: 25000,
-      kodeVoucher: "PAWBARU",
-      totalBayar: 135000,
-      metodeBayar: "QRIS Instant",
-      escrowStatus: "ditahan",
-      petugasNama: PETUGAS_UTAMA.nama,
-      createdAt: now + 2,
-    },
-  ];
-
-  try {
-    for (const item of demoOrders) {
-      await addDoc(collection(db, "orders"), item);
-    }
-    showToast("3 Pesanan Demo Ditambahkan!", "Klik 'ACC Semua & Urutkan Rute Searah' untuk melihat rute Sarijadi → Gegerkalong → Sukajadi.");
-  } catch (err) {
-    console.error(err);
-    showToast("Gagal membuat demo", "Cek koneksi Firestore.", "danger");
-  } finally {
-    btnSeedDemo.disabled = false;
-    btnSeedDemo.textContent = "🧪 Isi 3 Pesanan Demo (Bandung)";
-  }
-});
-
 onSnapshot(collection(db, "orders"), (snap) => {
   semua = snap.docs.map((d) => normalizeOrder({ id: d.id, ...d.data() }));
   const aktif = semua.filter((o) => o.status === "menunggu" || o.status === "diterima").length;
