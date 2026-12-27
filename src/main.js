@@ -11,7 +11,7 @@ import {
   setModeJadwal,
   PETUGAS_UTAMA,
 } from "./data.js";
-import { requireRole } from "./auth.js";
+import { requireRole, auth } from "./auth.js";
 
 renderAppChrome("beranda");
 requireRole("user");
@@ -166,8 +166,12 @@ onSnapshot(
     const dot = document.getElementById("bnav-queue-dot");
     if (dot) dot.hidden = aktifSemua.length === 0;
 
-    const lastId = getLastOrderId();
-    const myOrder = lastId ? semua.find((o) => o.id === lastId) : null;
+    const milik = semua
+      .filter((o) => o.ownerId === auth.currentUser?.uid)
+      .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    const myOrder =
+      milik.find((o) => o.id === getLastOrderId()) ||
+      milik.find((o) => o.status !== "selesai");
 
     if (myOrder) {
       renderActiveOrderCard(myOrder, semua);
