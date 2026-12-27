@@ -1,5 +1,5 @@
 import { db } from "./firebase.js";
-import { collection, onSnapshot, doc, updateDoc, deleteDoc} from "firebase/firestore";
+import { collection, onSnapshot, doc, updateDoc, deleteDoc } from "firebase/firestore";
 import {
   renderAppChrome,
   normalizeOrder,
@@ -11,6 +11,7 @@ import {
   KOMISI_RATE,
 } from "./data.js";
 import { requireRole } from "./auth.js";
+
 renderAppChrome("admin");
 requireRole("admin");
 
@@ -236,10 +237,16 @@ btnAccSemua.addEventListener("click", async () => {
     btnAccSemua.textContent = "⚡ ACC Semua & Urutkan Rute Searah";
   }
 });
-onSnapshot(collection(db, "orders"), (snap) => {
-  semua = snap.docs.map((d) => normalizeOrder({ id: d.id, ...d.data() }));
-  const aktif = semua.filter((o) => o.status === "menunggu" || o.status === "diterima").length;
-  const dot = document.getElementById("bnav-queue-dot");
-  if (dot) dot.hidden = aktif === 0;
-  render();
-});
+
+onSnapshot(
+  collection(db, "orders"),
+  (snap) => {
+    semua = snap.docs.map((d) => normalizeOrder({ id: d.id, ...d.data() }));
+    console.log("Jumlah pesanan:", semua.length);
+    render();
+  },
+  (err) => {
+    console.error("Gagal membaca pesanan:", err);
+    showToast("Gagal membaca pesanan", err.code, "danger");
+  }
+);
