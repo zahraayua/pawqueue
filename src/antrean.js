@@ -13,7 +13,7 @@ import {
   ZONA_KELURAHAN,
   KOMISI_RATE,
 } from "./data.js";
-import { requireRole } from "./auth.js";
+import { requireRole, auth } from "./auth.js";
 
 renderAppChrome("antrean");
 requireRole("user");
@@ -514,21 +514,22 @@ onSnapshot(
     const dot = document.getElementById("bnav-queue-dot");
     if (dot) dot.hidden = aktifSemua.length === 0;
 
-    // Auto-select sensible default if current selection is empty or removed
-    if (!selectedId || !semua.some((o) => o.id === selectedId)) {
+        const milik = semua.filter((o) => o.ownerId === auth.currentUser?.uid);
+
+    if (!milik.some((o) => o.id === selectedId)) {
       const preferred =
-        semua.find((o) => o.status === "diterima") ||
-        semua.find((o) => o.status === "menunggu") ||
-        semua[0];
+        milik.find((o) => o.status === "diterima") ||
+        milik.find((o) => o.status === "menunggu") ||
+        milik[0];
       selectedId = preferred ? preferred.id : "";
     }
 
-    pilih.innerHTML = `<option value="">-- Pilih pesanan (${semua.length} tercatat) --</option>`;
-    semua.forEach((o) => {
+    pilih.innerHTML = `<option value="">-- Pilih pesanan Anda (${milik.length}) --</option>`;
+    milik.forEach((o) => {
       const opt = document.createElement("option");
       opt.value = o.id;
-      const statusBadge = o.status === "diterima" ? "Aktif" : o.status === "menunggu" ? "Menunggu ACC" : "Selesai";
-      opt.textContent = `${o.kodePesanan} • ${o.namaPemilik} (${o.namaHewan} - Kel. ${o.kelurahan}) [${statusBadge}]`;
+      const status = o.status === "diterima" ? "Aktif" : o.status === "menunggu" ? "Menunggu ACC" : "Selesai";
+      opt.textContent = `${o.kodePesanan} • ${o.namaHewan} - Kel. ${o.kelurahan} [${status}]`;
       pilih.appendChild(opt);
     });
     pilih.value = selectedId;
