@@ -533,6 +533,7 @@ onSnapshot(
       pilih.appendChild(opt);
     });
     pilih.value = selectedId;
+        pilih.closest(".field").style.display = milik.length <= 1 ? "none" : "";
     render();
   },
   (err) => {
