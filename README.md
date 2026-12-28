@@ -2,8 +2,6 @@
 
 **PawQueue** adalah aplikasi layanan *Pet Sitting* & *Mobile Grooming* panggilan dengan sistem **Smart Slot Queue** — tanpa *live maps*, rute searah dari kelurahan terjauh menuju kantor, dan proteksi pembayaran **Escrow (Rekening Bersama Aman)**.
 
-> **Catatan:** Folder `pawqueue-v2` ini adalah salinan dari proyek asli (`pawqueue`) yang telah diperbarui tampilannya sesuai rancangan PPT, prototipe Figma, serta hasil observasi pengujian pengguna `P1–P5`. Folder asli tetap utuh tanpa diubah.
-
 ---
 
 ## Anggota Tim dan Peran
@@ -34,11 +32,29 @@
 4. **Admin Layanan (`admin.html`)**
    - Ringkasan KPI (Menunggu ACC, Rute Aktif, Escrow Ditahan, Komisi 20%).
    - Validasi pesanan (per satuan atau *ACC Semua & Urutkan Rute Searah* dari terjauh ke terdekat: `Sarijadi → Gegerkalong → Sukajadi`).
-   - Tombol **Isi 3 Pesanan Demo (Bandung)** untuk memudahkan presentasi.
    - Rekap bagi hasil otomatis **80% Upah Petugas / 20% Komisi Aplikasi**.
 5. **Petugas Lapangan (`petugas.html`)**
    - Tampilan tugas aktif teratas (Stop #1) dengan form catatan perawatan, template cepat, dan unggah foto laporan opsional.
    - Klik **Selesai Dilayani & Kirim Laporan** otomatis menggeser urutan antrean pemilik berikutnya secara *real-time* dan mencairkan dana Escrow.
+6. **Login & Daftar (`login.html`)**
+   - Satu halaman login untuk semua peran, diarahkan otomatis sesuai akun.
+   - Pendaftaran mandiri hanya untuk pemilik hewan.
+
+---
+
+## Login & Hak Akses
+
+| Peran | Halaman | Cara mendapat akun |
+|---|---|---|
+| User (pemilik hewan) | Beranda, Pesan, Antrean | Daftar sendiri |
+| Admin | Admin | Dibuat lewat Firebase Console |
+| Petugas | Petugas | Dibuat lewat Firebase Console |
+
+- Peran disimpan di Firestore: `users/{UID}` dengan field `role` (`admin` atau `petugas`). Akun tanpa dokumen dianggap user.
+- Setiap pesanan terhubung ke akun pemesan.
+- Firestore Rules membatasi akses data `orders` sesuai peran.
+
+**Keterbatasan MVP:** pembayaran dan escrow masih simulasi, dan user yang login masih dapat membaca data antrean pengguna lain.
 
 ---
 
@@ -64,6 +80,7 @@ npm run dev
 
 Lalu buka alamat lokal Vite (mis. `http://localhost:5173`) di browser laptop atau HP.
 Pastikan berkas `.env` berisi konfigurasi `VITE_FIREBASE_*` (jangan commit `.env` ke repositori publik).
+Di Firebase Console, aktifkan **Authentication → Email/Password**, buat akun admin dan petugas, lalu tambahkan dokumen perannya di koleksi `users`.
 
 Untuk membuat build produksi seluruh halaman:
 ```bash
