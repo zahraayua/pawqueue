@@ -4,6 +4,12 @@
 
 ---
 
+## Desain Prototipe
+
+[Lihat prototipe PawQueue di Figma](https://www.figma.com/design/f3BcFWwZIDisgpXW1l9FLv/Untitled?node-id=0-1&t=onRI2USRbcdeVfw6-1)
+
+---
+
 ## Anggota Tim dan Peran
 
 | Anggota | NIM | Peran Scrum | Peran Uji Pengguna (P1–P5) |
